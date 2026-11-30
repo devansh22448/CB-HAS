@@ -32,7 +32,7 @@ async function seedDemoData() {
     throw new Error("Demo seeding is disabled when NODE_ENV=production");
   }
   const demoPassword = process.env.DEMO_PASSWORD;
-  if (!demoPassword || demoPassword.length < 12 || Buffer.byteLength(demoPassword, "utf8") > 72) {
+  if (!demoPassword || demoPassword.length < 8 || Buffer.byteLength(demoPassword, "utf8") > 72) {
     throw new Error("Set DEMO_PASSWORD to a local-only password of 12 to 72 bytes");
   }
 

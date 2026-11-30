@@ -22,10 +22,10 @@ export function validateCredentials(body, { includeRole = false } = {}) {
 
   if (
     typeof password !== "string" ||
-    password.length < 12 ||
+    password.length < 8 ||
     Buffer.byteLength(password, "utf8") > 72
   ) {
-    return "Password must be at least 12 characters and no more than 72 bytes";
+    return "Password must be at least 8 characters and no more than 72 bytes";
   }
 
   if (includeRole && !ROLES.includes(body.role)) {
